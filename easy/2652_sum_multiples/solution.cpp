@@ -1,19 +1,11 @@
-#include <unordered_set>
-
 class Solution {
 public:
   int sumOfMultiples(int n) {
-    std::unordered_set<int> numsSet;
     int sum = 0;
 
-    for (const auto &divider : {3, 5, 7}) {
-      for (int num = divider; num <= n; num += divider) {
-        if (numsSet.contains(num))
-          continue;
-
-        numsSet.insert(num);
+    for (int num = 1; num <= n; ++num) {
+      if (num % 3 == 0 || num % 5 == 0 || num % 7 == 0)
         sum += num;
-      }
     }
 
     return sum;
