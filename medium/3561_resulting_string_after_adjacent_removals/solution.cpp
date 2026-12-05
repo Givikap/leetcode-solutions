@@ -10,9 +10,11 @@ public:
     std::string st;
 
     for (const auto &ch : s) {
-      if (!st.empty() &&
-          std::ranges::find(diffs, abs(static_cast<int>(st.back() - ch))) !=
-              diffs.end())
+      int diff = 0;
+      if (!st.empty())
+        diff = abs(static_cast<int>(st.back() - ch));
+
+      if (diff == 1 || diff == 25)
         st.pop_back();
       else
         st.push_back(ch);
