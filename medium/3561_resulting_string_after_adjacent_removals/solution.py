@@ -3,10 +3,9 @@ class Solution:
         st = []
 
         for c in s:
-            st.append(c)
-
-            if len(st) > 1 and abs(ord(st[-2]) - ord(st[-1])) in (1, 25):
+            if st and abs(ord(st[-1]) - ord(c)) in (1, 25):
                 st.pop()
-                st.pop()
+            else:
+                st.append(c)
 
         return "".join(st)
