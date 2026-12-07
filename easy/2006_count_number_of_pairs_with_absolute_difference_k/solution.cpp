@@ -4,15 +4,16 @@
 class Solution {
 public:
   int countKDifference(std::vector<int> &nums, int k) {
-    const size_t n = nums.size();
+    std::vector<int> numsCounter(200zu, 0);
 
     int count = 0;
 
-    for (size_t i{}; i < n; ++i) {
-      for (size_t j = i + 1zu; j < n; ++j) {
-        if (abs(nums[i] - nums[j]) == k)
-          ++count;
-      }
+    for (const auto &num : nums) {
+      if (num - k >= 1)
+        count += numsCounter[static_cast<size_t>(num - k)];
+
+      count += numsCounter[static_cast<size_t>(num + k)];
+      ++numsCounter[static_cast<size_t>(num)];
     }
 
     return count;
