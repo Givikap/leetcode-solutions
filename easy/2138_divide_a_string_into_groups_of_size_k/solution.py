@@ -1,6 +1,5 @@
 class Solution:
     def divideString(self, s: str, k: int, fill: str) -> list[str]:
-        if len(s) % k != 0:
-            s += fill * (k - len(s) % k)
+        s += fill * (-len(s) % k)
 
         return [s[i : i + k] for i in range(0, len(s), k)]
