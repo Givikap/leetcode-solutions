@@ -25,23 +25,8 @@ class Solution:
 
         count = 0
 
-        left = 0
-        right = 0
-
-        while left < len(sentence):
-            while left < len(sentence) and sentence[left] == " ":
-                left += 1
-
-            right = left
-            while right < len(sentence) and sentence[right] != " ":
-                right += 1
-
-            if isValidWord(sentence[left:right]):
+        for word in sentence.split():
+            if isValidWord(word):
                 count += 1
-
-            while right < len(sentence) and sentence[right] == " ":
-                right += 1
-
-            left = right
 
         return count
