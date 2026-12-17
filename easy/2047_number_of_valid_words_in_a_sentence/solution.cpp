@@ -8,25 +8,25 @@ public:
     std::unordered_set<char> punctuationSet = {' ', '-', '!', '.', ','};
 
     auto isValidWord = [&](std::string_view wordView) {
+      if (wordView.front() == '-' || wordView.back() == '-')
+        return false;
+
       bool hyphenPresent = false;
 
       for (size_t i{}; i + 1zu < wordView.size(); ++i) {
         if (wordView[i] == '-') {
-          if (hyphenPresent || i == 0zu || !isalpha(wordView[i - 1zu]) ||
+          if (hyphenPresent || !isalpha(wordView[i - 1zu]) ||
               !isalpha(wordView[i + 1zu]))
             return false;
 
           hyphenPresent = true;
-        } else if (!isalpha(wordView[i]))
+        } else if (!isalpha(wordView[i])) {
           return false;
+        }
       }
 
-      if (!isalpha(wordView.back()) &&
-              !punctuationSet.contains(wordView.back()) ||
-          (wordView.front() == '-' || wordView.back() == '-'))
-        return false;
-
-      return true;
+      return isalpha(wordView.back()) ||
+             punctuationSet.contains(wordView.back());
     };
 
     int count = 0;
