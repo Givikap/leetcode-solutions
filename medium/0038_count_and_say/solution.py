@@ -1,6 +1,6 @@
 class Solution:
     def countAndSay(self, n: int) -> str:
-        def __countAndSay(encoding: str) -> str:
+        def __countAndSay(encoding: list[str]) -> str:
             nonlocal n
 
             if n == 1:
@@ -9,7 +9,7 @@ class Solution:
             n -= 1
 
             m = len(encoding)
-            newEncoding = ""
+            newEncoding = []
 
             i = 0
             while i < m:
@@ -18,11 +18,10 @@ class Solution:
                     i += 1
                     digitCount += 1
 
-                newEncoding += chr(48 + digitCount)
-                newEncoding += encoding[i]
+                newEncoding.extend((chr(48 + digitCount), encoding[i]))
 
                 i += 1
 
             return __countAndSay(newEncoding)
 
-        return __countAndSay("1")
+        return "".join(__countAndSay(["1"]))
