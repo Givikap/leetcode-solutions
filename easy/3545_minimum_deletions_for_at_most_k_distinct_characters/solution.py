@@ -1,14 +1,14 @@
-from typing import Counter
-
-
 class Solution:
     def minDeletion(self, s: str, k: int) -> int:
-        charsCounter = Counter(s)
+        charsCounter = [0] * 26
+        for c in s:
+            charsCounter[ord(c) - 97] += 1
 
-        if len(charsCounter) <= k:
+        charsCounter.sort(reverse=True)
+
+        charsCount = charsCounter.index(0)
+
+        if charsCount <= k:
             return 0
 
-        return sum(
-            count
-            for count in sorted(charsCounter.values())[: len(charsCounter) - k]
-        )
+        return sum(charsCounter[k:charsCount])
