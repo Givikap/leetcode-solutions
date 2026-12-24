@@ -1,6 +1,13 @@
+import heapq
+
+
 class Solution:
     def maxProduct(self, nums: list[int]) -> int:
-        elements = sorted(nums, key=lambda num: abs(num), reverse=True)[:3]
+        nums = list(map(lambda num: -abs(num), nums))
+
+        heapq.heapify(nums)
+
+        elements = [heapq.heappop(nums) for _ in range(3)]
 
         if elements.count(0) > 1:
             return 0
