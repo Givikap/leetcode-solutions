@@ -1,12 +1,13 @@
 class Solution:
     def maximumNumberOfStringPairs(self, words: list[str]) -> int:
-        reversedWords = [word[::-1] for word in words]
-
+        seen = set()
         count = 0
 
-        for i in range(len(words)):
-            for j in range(i + 1, len(words)):
-                if words[i] == reversedWords[j]:
-                    count += 1
+        for word in words:
+            if word in seen:
+                seen.discard(word)
+                count += 1
+            else:
+                seen.add(word[::-1])
 
         return count
